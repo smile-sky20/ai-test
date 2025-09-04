@@ -31,7 +31,7 @@ const Header: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="#journal" className="hover:text-neon-blue transition-colors duration-300">
+                <Link href="#journal" className=" hover:text-neon-blue transition-colors duration-300">
                   创作日记
                 </Link>
               </li>

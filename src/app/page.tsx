@@ -10,6 +10,7 @@ import AboutSection from '@/components/sections/AboutSection';
 import SubscribeSection from '@/components/sections/SubscribeSection';
 // Update the import path to the correct location of your types file
 import { JournalEntry, Concept, CoreConcept, AiCollaboration, AiTool, Project, Statistic, ChartData, Comment } from '@/types';
+import useSmoothScroll from '@/util/useSmoothScroll';
 
 // 模拟数据
 const journalEntries: JournalEntry[] = [
@@ -172,24 +173,7 @@ const comments: Comment[] = [
 
 export default function Home() {
   // 平滑滚动效果
-  useEffect(() => {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          window.scrollTo({
-            top: targetElement.offsetTop - 80,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
-  }, []);
+  useSmoothScroll()
   
   return (
     <Layout>
